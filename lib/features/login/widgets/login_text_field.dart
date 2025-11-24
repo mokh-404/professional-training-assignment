@@ -9,11 +9,13 @@ class LoginTextField extends StatelessWidget {
     required this.label,
     required this.hintText,
     this.obscureText = false,
+    this.controller,
   });
 
   final String label;
   final String hintText;
   final bool obscureText;
+  final TextEditingController? controller;
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +30,7 @@ class LoginTextField extends StatelessWidget {
         ),
         const SizedBox(height: 8),
         TextField(
+          controller: controller,
           obscureText: obscureText,
           decoration: InputDecoration(
             hintText: hintText,
@@ -49,4 +52,3 @@ class LoginTextField extends StatelessWidget {
     );
   }
 }
-
